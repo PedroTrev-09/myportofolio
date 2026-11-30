@@ -99,7 +99,7 @@ class ExperienceAssignmentAPITest(APITestCase):
                 with self.subTest(user=getattr(user, "username", "guest"), method=method):
                     before = self.snapshot()
                     response = getattr(self.client, method)(url, payload, format="json")
-                    self.assertEqual(response.status_code, 403)
+                    self.assertEqual(response.status_code, 401 if user is None else 403)
                     self.assertEqual(self.snapshot(), before)
 
     def test_all_roles_read_list_detail_and_safe_methods_without_mutation(self):
